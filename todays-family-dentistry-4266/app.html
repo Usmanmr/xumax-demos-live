@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src 'self' data: https:; form-action 'none'; connect-src 'none'; base-uri 'none'">
+<meta name="xumax-demo" content="concept">
+<meta name="xumax-design" content="clinical">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap">
+<style>
+:root{
+  --primary:#057B66;
+  --primary-dark:#00654C;
+  --primary-soft:#E0F3F0;
+  --accent:#D49F68;
+  --ink:#13191E;
+  --muted:#626A71;
+  --line:#D6DEE5;
+  --bg:#F5FAFE;
+  --bg-alt:#EAF1F7;
+  --card:#FBFDFF;
+  --error:#A8372A;
+  --success:#1E7546;
+  --dark:#12171B;
+  --dark-2:#1D2227;
+  --dark-line:#2B3136;
+  --on-dark:#E7ECF0;
+  --on-dark-muted:#ABB2B8;
+  --font-display:"Public Sans", "Segoe UI", Arial, sans-serif;
+  --font-body:"Public Sans", "Segoe UI", Arial, sans-serif;
+  --font-label:"IBM Plex Mono", Consolas, "Courier New", monospace;
+  --fs-display:56px;
+  --fs-h2:36px;
+  --fs-h3:23px;
+  --h1-track:-0.03em;
+  --label-track:0.08em;
+  --label-case:uppercase;
+  --label-weight:400;
+  --r-sm:2px;
+  --r-md:4px;
+  --r-lg:6px;
+  --btn-r:4px;
+  --radius:4px;
+  --shadow:0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent), 0 16px 32px -20px color-mix(in srgb, var(--ink) 30%, transparent);
+  --dur-fast:100ms;
+  --dur-med:160ms;
+  --dur-slow:240ms;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --ease-in:cubic-bezier(.5,0,.75,0);
+  --space-xs:4px;
+  --space-sm:8px;
+  --space-md:16px;
+  --space-lg:24px;
+  --space-xl:40px;
+  --space-2xl:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:16px;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;color:var(--ink)}
+h1{letter-spacing:var(--h1-track)}
+h2{letter-spacing:-.015em;line-height:1.15}
+h3{letter-spacing:-.01em;line-height:1.3}
+p{max-width:65ch}
+a{color:inherit}
+img{max-width:100%}
+.num,.tnum{font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.label{font-family:var(--font-label);font-weight:var(--label-weight);font-size:12px;line-height:1.3;letter-spacing:var(--label-track);text-transform:var(--label-case);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:var(--btn-r);padding:13px 22px;font:700 15px/1 var(--font-body);cursor:pointer;text-decoration:none;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-ghost{background:transparent;color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.btn-ghost:hover{background:var(--primary-soft)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.demo-banner{position:relative;z-index:100;background:var(--dark);color:var(--on-dark-muted);font-size:13px;text-align:center;padding:8px 16px}
+.demo-banner strong{color:var(--on-dark)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.logo img{height:46px;width:auto;max-width:220px;object-fit:contain;display:block}
+.logo svg{height:38px;width:auto;display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style><style>
+body{background:var(--bg-alt)}
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.tabs{display:flex;background:var(--bg-alt);border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;padding:9px 18px;border-radius:999px;font:700 14px inherit;font-family:inherit;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+.hdr-dark .top{background:var(--dark-2);border-bottom-color:var(--dark-line)}
+.hdr-dark .top .back,.hdr-dark .top .logo{color:var(--on-dark)}
+.hdr-dark .tabs{background:var(--dark)}
+.hdr-dark .tabs button{color:var(--on-dark-muted)}
+.hdr-dark .tabs button.on{background:var(--card);color:var(--primary)}
+.view{display:none;padding:32px 0 60px}
+.view.on{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px}
+.panel h2{margin:0 0 4px;font-size:22px}
+.panel .sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px}
+.stat small{color:var(--muted);font-size:13px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em;margin-top:4px}
+.stat .trend{font-size:12px;color:var(--success);font-weight:700}
+.chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;border:0;font-family:inherit;cursor:pointer}
+.btn-sm{padding:8px 14px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--dark);color:#fff;padding:12px 20px;border-radius:var(--r-md);font-size:14px;transition:transform .3s;z-index:200}
+.toast.show{transform:translate(-50%,0)}
+.tabs{overflow-x:auto;max-width:100%}
+@media (max-width:900px){
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .top .wrap{height:auto;padding:12px 20px;flex-wrap:wrap}
+  .back{display:none}
+  .panel{padding:22px 18px}
+  .tabs button{padding:9px 13px}
+}
+</style><style>
+.bill{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.bill h3{margin:0 0 14px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bill h3 small{font-weight:400;color:var(--muted);font-size:13px}
+.bill-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.bill-filter button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font:700 13px inherit;font-family:inherit;color:var(--muted);cursor:pointer}
+.bill-filter button.on{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.inv{display:grid;grid-template-columns:78px minmax(0,1fr) 92px 112px 128px;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:14px}
+.inv .no{font-weight:700}
+.inv .no small,.inv .who small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.inv .who b{display:block;font-size:15px}
+.inv .amt{font-weight:700;font-size:15px;text-align:right}
+.inv .amt small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.inv .act{text-align:right}
+.inv.new{animation:billflash 2s ease}
+@keyframes billflash{0%{background:var(--primary-soft)}100%{background:transparent}}
+.chip.paid{background:color-mix(in srgb,var(--success) 11%,var(--card));color:var(--success)}
+.chip.claim{background:var(--primary-soft);color:var(--primary)}
+.chip.due{background:#fff4e0;color:#a0610c}
+.chip.texted{background:var(--primary-soft);color:var(--primary)}
+.chip.overdue{background:color-mix(in srgb,var(--error) 10%,var(--card));color:var(--error)}
+.chip.plan{background:#e8f1ff;color:#1d5fbf}
+.chip.estimate{background:var(--bg-alt);color:var(--muted)}
+.rule{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.switch{flex:none;width:42px;height:24px;border-radius:99px;border:0;background:#cfd8de;position:relative;cursor:pointer;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--card);transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch[aria-checked=true]{background:var(--primary)}
+.switch[aria-checked=true]::after{left:21px}
+.switch:disabled{opacity:.6;cursor:default}
+.run{width:100%;justify-content:center;margin-top:14px}
+.pay-sms{background:var(--bg-alt);border-radius:var(--r-lg);padding:14px}
+.pay-sms small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.pay-sms p{background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:12px 14px;margin:8px 0 12px;font-size:14px}
+.pay-sms .pay{width:100%;justify-content:center}
+.pay-note{font-size:12px;color:var(--muted);margin:10px 0 0;text-align:center}
+.bill-log{font-size:13px;color:var(--muted);display:grid;gap:8px}
+.bill-log div{display:flex;gap:8px}
+.bill-log b{color:var(--ink);font-weight:700}
+.estimate-box{max-width:360px;margin:16px auto 0;text-align:left;border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;font-size:14px}
+.estimate-box div{display:flex;justify-content:space-between;padding:4px 0}
+.estimate-box div:last-child{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:700}
+.estimate-box small{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.estimate-box .verified{display:flex;gap:8px;align-items:center;justify-content:flex-start;color:var(--success);font-weight:700;border:0;padding:0 0 8px;margin:0}
+/* ---- insurance claims ---- */
+.ins{margin-bottom:24px}
+.ins-badge{display:inline-flex;gap:6px;align-items:center;background:color-mix(in srgb,var(--success) 11%,var(--card));color:var(--success);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+.ins-lead{margin:-6px 0 16px;color:var(--muted);font-size:14px}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pipe div{background:var(--bg-alt);border-radius:var(--r-md);padding:12px;transition:all .3s;outline:2px solid transparent}
+.pipe b{display:block;font-size:22px;line-height:1.1}
+.pipe span{display:block;font-weight:700;font-size:13px;margin-top:4px}
+.pipe small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.pipe div.hot{outline-color:var(--primary);background:var(--primary-soft)}
+.clm{display:grid;grid-template-columns:minmax(0,1fr) 100px 220px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.clm .who b{display:block;font-size:15px}
+.clm .who small{display:block;color:var(--muted);font-size:12px}
+.clm .who .fix{color:var(--success)}
+.clm .amt{font-weight:700;text-align:right}
+.clm .bar{display:flex;gap:4px}
+.clm .bar i{flex:1;height:6px;border-radius:var(--r-sm);background:var(--line);transition:background .3s}
+.clm .bar i.on{background:var(--primary)}
+.clm .bar i.ok{background:var(--success)}
+.clm .stg{font-size:12px;color:var(--muted);margin-top:6px}
+.clm.new{animation:billflash 2s ease}
+.ins-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ins-foot p{margin:0;font-size:13px;color:var(--muted)}
+.ins-foot p b{color:var(--ink)}
+@media (max-width:1140px){
+  .bill{grid-template-columns:minmax(0,1fr)}
+  .pipe{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clm{grid-template-columns:minmax(0,1fr) auto}
+  .clm .prog{grid-column:1/-1}
+  .inv{grid-template-columns:1fr auto;gap:6px 12px}
+  .inv .no{grid-column:1}
+  .inv .who{grid-column:1/-1;grid-row:2}
+  .inv .amt{grid-column:2;grid-row:1}
+  .inv .st{grid-row:3}
+  .inv .act{grid-row:3}
+}
+</style>
+
+<title>Book online | Today&#39;s Family Dentistry</title>
+<style>
+/* ---- patient booking ---- */
+.book{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.steps{display:flex;gap:6px;margin-bottom:24px}
+.steps span{flex:1;height:5px;border-radius:var(--r-sm);background:var(--line);transition:background .3s}
+.steps span.done{background:var(--primary)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r-md);padding:16px;cursor:pointer;font-family:inherit;font-size:15px;transition:all .15s;display:flex;gap:12px;align-items:flex-start}
+.choice:hover{border-color:var(--primary)}
+.choice.sel{border-color:var(--primary);background:var(--primary-soft)}
+.choice .ic{flex:none;width:38px;height:38px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--primary-soft);color:var(--primary)}
+.choice strong{display:block;margin-bottom:2px}
+.choice small{color:var(--muted)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.day{flex:none;width:72px;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r-md);padding:10px 0;text-align:center;cursor:pointer;font-family:inherit}
+.day small{display:block;color:var(--muted);font-size:12px}
+.day b{font-size:20px}
+.day.sel{border-color:var(--primary);background:var(--primary);color:#fff}
+.day.sel small{color:#ffffffcc}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.time{border:1.5px solid var(--line);background:var(--card);border-radius:var(--r-md);padding:11px 0;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.time:hover:not(:disabled){border-color:var(--primary);color:var(--primary)}
+.time.sel{background:var(--primary);border-color:var(--primary);color:#fff}
+.time:disabled{color:#b6c0c7;text-decoration:line-through;cursor:not-allowed;background:var(--bg-alt)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:14px;font-weight:700}
+.field input,.field select{font:15px inherit;font-family:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-md);width:100%}
+.field input:focus,.field select:focus{outline:0;border-color:var(--primary)}
+.note{font-size:13px;color:var(--muted);background:var(--bg-alt);padding:10px 12px;border-radius:var(--r-md);margin:4px 0 18px}
+.ins-check{font-size:13px;line-height:1.45}
+.ins-check:not(:empty){display:flex;gap:8px;align-items:flex-start;background:color-mix(in srgb,var(--success) 11%,var(--card));color:var(--success);padding:10px 12px;border-radius:var(--r-md)}
+.ins-check svg{flex:none;margin-top:2px}
+.ins-check .wait{color:var(--muted)}
+.ins-check:has(.wait){background:var(--bg-alt)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:12px}
+.link{background:none;border:0;color:var(--muted);font:14px inherit;font-family:inherit;cursor:pointer}
+.summary h3{margin:0 0 16px;font-size:16px}
+.sum-line{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.sum-line svg{color:var(--primary);flex:none}
+.sum-line span{color:var(--muted)}
+.sum-line b{display:block;color:var(--ink);font-weight:700}
+.done-box{text-align:center;padding:20px 0}
+.done-box .big{width:72px;height:72px;border-radius:50%;background:var(--success);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
+.sms{max-width:360px;margin:24px auto 0;text-align:left;background:var(--bg-alt);border-radius:var(--r-lg);padding:16px}
+.sms small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.sms p{background:var(--card);border-radius:14px 14px 14px 4px;padding:12px 14px;margin:8px 0 0;font-size:14px;border:1px solid var(--line)}
+/* ---- front desk ---- */
+.desk{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.desk h3{margin:0 0 14px;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.desk h3 small{font-weight:400;color:var(--muted);font-size:13px}
+.appt{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.appt .t{font-weight:700;font-size:15px}
+.appt .t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.appt .who b{display:block;font-size:15px}
+.appt .who span{color:var(--muted);font-size:13px}
+.appt.new{animation:flash 2s ease}
+@keyframes flash{0%{background:var(--primary-soft)}100%{background:transparent}}
+.chip.confirmed{background:color-mix(in srgb,var(--success) 11%,var(--card));color:var(--success)}
+.chip.reminded{background:#fff4e0;color:#a0610c}
+.chip.checked{background:var(--primary-soft);color:var(--primary)}
+.chip.open{background:color-mix(in srgb,var(--error) 10%,var(--card));color:var(--error)}
+.chip.online{background:var(--primary-soft);color:var(--primary)}
+.wl{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);gap:10px}
+.wl b{display:block;font-size:14px}
+.wl span{font-size:13px;color:var(--muted)}
+.log{font-size:13px;color:var(--muted);display:grid;gap:8px;margin-top:6px}
+.log div{display:flex;gap:8px}
+.log svg{flex:none;color:var(--primary);margin-top:2px}
+@media (max-width:900px){
+  .book,.desk{grid-template-columns:1fr}
+  .summary{order:-1}
+}
+@media (max-width:560px){
+  .choices{grid-template-columns:1fr}
+  .times{grid-template-columns:repeat(3,1fr)}
+  .appt{grid-template-columns:62px 1fr;}
+  .appt .chip{grid-column:2;justify-self:start}
+}
+</style>
+</head>
+<body class="d-clinical hdr-dark">
+<div class="demo-banner" role="note">
+  <strong>Concept demo</strong> prepared by xuMax interActive for Today&#39;s Family Dentistry. Not affiliated with Today&#39;s Family Dentistry, not live, and nothing entered here is sent anywhere.
+  <span class="style-switch" role="group" aria-label="Design style">
+    <span>See it in another style:</span>
+<b aria-current="true">Clinical Precision</b><a href="warm/app.html" data-keep-hash>Warm Analog</a>  </span>
+  <script>
+  // keep the open tab or section when switching style
+  document.querySelectorAll('[data-keep-hash]').forEach(function (a) { a.addEventListener('click', function () { a.href = a.href.split('#')[0] + location.hash; }); });
+  </script>
+</div>
+<style>
+.style-switch{display:inline-flex;align-items:center;gap:4px;margin-left:12px;flex-wrap:wrap}
+.style-switch>span{color:var(--on-dark-muted);margin-right:4px}
+.style-switch b,.style-switch a{border:1px solid var(--dark-line);border-radius:var(--btn-r);padding:2px 10px;font-weight:700;color:var(--on-dark);text-decoration:none}
+.style-switch b{background:var(--on-dark);color:var(--dark);border-color:var(--on-dark)}
+.style-switch a:hover{border-color:var(--on-dark)}
+@media (max-width:700px){.style-switch{display:flex;justify-content:center;margin:6px 0 0}}
+</style><div class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Today&#39;s Family Dentistry logo"></a>
+    <div class="tabs" role="tablist">
+      <button class="on" data-view="patient" role="tab">Patient booking</button>
+      <button data-view="desk" role="tab">Front desk</button>
+      <button data-view="billing" role="tab">Billing</button>
+    </div>
+    <a class="back" href="index.html">&larr; Back to website</a>
+  </div>
+</div>
+
+<!-- ============ PATIENT BOOKING ============ -->
+<div class="view on" id="view-patient">
+  <div class="wrap book">
+    <div class="panel" id="flow">
+      <div class="steps"><span></span><span></span><span></span><span></span></div>
+      <div id="step"></div>
+    </div>
+    <aside class="panel summary">
+      <h3>Your appointment</h3>
+      <div class="sum-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 2.5 6.5S9 18 9.5 16c.4-1.5 1-2 2.5-2s2.1.5 2.5 2c.5 2 .5 5 2 5S18.5 17.5 19 14.5c.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg><div><span>Treatment</span><b id="s-service">Not chosen yet</b></div></div>
+      <div class="sum-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg><div><span>With</span><b id="s-provider">Not chosen yet</b></div></div>
+      <div class="sum-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div><span>When</span><b id="s-when">Not chosen yet</b></div></div>
+      <div class="sum-line"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><span>Where</span><b>2975 Treat Blvd. Suite E-2, Concord, CA 94518</b></div></div>
+    </aside>
+  </div>
+</div>
+
+<!-- ============ FRONT DESK ============ -->
+<div class="view" id="view-desk">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><small>Appointments today</small><b id="st-total">0</b><span class="trend">Booked online: <span id="st-online">0</span></span></div>
+      <div class="stat"><small>Confirmed by text</small><b id="st-conf">0</b><span class="trend">No calls needed</span></div>
+      <div class="stat"><small>Open slots</small><b id="st-open">0</b><span class="trend" style="color:var(--error)">Offer to waitlist</span></div>
+      <div class="stat"><small>No-shows this month</small><b>2</b><span class="trend">Down from 9 before reminders</span></div>
+    </div>
+    <div class="desk">
+      <div class="panel">
+        <h3>Today's schedule <small id="today-label"></small></h3>
+        <div id="schedule"></div>
+      </div>
+      <div style="display:grid;gap:24px">
+        <div class="panel">
+          <h3>Cancellation waitlist <small>auto-offers open slots</small></h3>
+          <div id="waitlist"></div>
+        </div>
+        <div class="panel">
+          <h3>Activity</h3>
+          <div class="log" id="log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="view" id="view-billing">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><small>Billed this month</small><b id="bs-billed">$0</b><span class="trend">Invoices made automatically</span></div>
+      <div class="stat"><small>Collected</small><b id="bs-collected">$0</b><span class="trend" id="bs-rate">0% collected</span></div>
+      <div class="stat"><small>Outstanding</small><b id="bs-out">$0</b><span class="trend" style="color:#a0610c" id="bs-out-n">0 invoices</span></div>
+      <div class="stat"><small>Patients on autopay</small><b id="bs-auto">0%</b><span class="trend">Card on file, charged after each visit</span></div>
+    </div>
+    <div class="panel ins">
+      <h3>Pay with insurance: claims that run themselves <span class="ins-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> HIPAA-standard &middot; encrypted &middot; every access logged</span></h3>
+      <p class="ins-lead">Coverage is checked when the patient books, the claim is checked for errors and sent electronically the day of the visit, and the insurer's payment is matched to the invoice and lands in your account. Nobody on your team files a claim or calls an insurer.</p>
+      <div class="pipe" id="pipe"></div>
+      <div id="claims"></div>
+      <div class="ins-foot">
+        <p id="ins-sum"></p>
+        <button class="btn btn-primary btn-sm" id="watch-claim">Watch a claim go through</button>
+      </div>
+    </div>
+    <div class="bill">
+      <div class="panel">
+        <h3>Invoices <small>created when each visit ends</small></h3>
+        <div class="bill-filter" id="bill-filter">
+          <button class="on" data-f="all">All</button>
+          <button data-f="open">To collect</button>
+<button data-f="claim">Insurance</button>          <button data-f="paid">Paid</button>
+        </div>
+        <div id="invoices"></div>
+      </div>
+      <div style="display:grid;gap:24px">
+        <div class="panel">
+          <h3>Automation <small>runs every night</small></h3>
+          <div id="rules"></div>
+          <button class="btn btn-primary run" id="run-billing">Run tonight's billing now</button>
+        </div>
+        <div class="panel">
+          <h3>What the patient receives</h3>
+          <div class="pay-sms">
+            <small>Text message</small>
+            <p id="pay-msg"></p>
+            <button class="btn btn-primary pay" id="pay-now"></button>
+          </div>
+          <p class="pay-note">Demo only: tapping pay just marks the invoice paid. No card details are asked for or sent.</p>
+        </div>
+        <div class="panel">
+          <h3>Billing activity</h3>
+          <div class="bill-log" id="bill-log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var CLINIC = {"insurance": [], "name": "Today\u0027s Family Dentistry", "services": [{"category": "preventive", "desc": "Exam, cleaning and X-rays in one visit.", "icon": "sparkle", "minutes": 60, "name": "Check-up \u0026 Cleaning", "price": 180}, {"category": "basic", "desc": "Tooth-coloured fillings, usually done the same day.", "icon": "tooth", "minutes": 45, "name": "Fillings", "price": 220}, {"category": "cosmetic", "desc": "In-office whitening in about an hour.", "icon": "sun", "minutes": 75, "name": "Teeth Whitening", "price": 450}, {"category": "major", "desc": "Restore broken or missing teeth so they look natural.", "icon": "crown", "minutes": 90, "name": "Crowns \u0026 Bridges", "price": 1200}, {"category": "major", "desc": "A permanent replacement for a missing tooth.", "icon": "crown", "minutes": 90, "name": "Dental Implants", "price": 3500}, {"category": "cosmetic", "desc": "Straighten teeth with clear, removable aligners.", "icon": "smile", "minutes": 45, "name": "Invisalign \u0026 Clear Aligners", "price": 4500}], "short_name": "Today\u0027s Family Dentistry", "team": [{"name": "Dr. Sachin Patel", "photo": "site/doctor-sachin-patel.jpg", "photo_url": "team-doctor-sachin-patel.jpg", "role": "Dentist"}, {"name": "Dr. Nancy Morrow", "photo": "site/doctor-nancy-morrow.jpg", "photo_url": "team-doctor-nancy-morrow.jpg", "role": "Dentist"}]};
+var ICONS = { check: "\u003csvg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M20 6L9 17l-5-5\"/\u003e\u003c/svg\u003e", bell: "\u003csvg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9\"/\u003e\u003cpath d=\"M13.7 21a2 2 0 01-3.4 0\"/\u003e\u003c/svg\u003e", cal: "\u003csvg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003crect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/\u003e\u003cpath d=\"M16 3v4M8 3v4M3 10h18\"/\u003e\u003c/svg\u003e" };
+var SERVICE_ICONS = ["\u003csvg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/\u003e\u003cpath d=\"M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z\"/\u003e\u003c/svg\u003e", "\u003csvg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 2.5 6.5S9 18 9.5 16c.4-1.5 1-2 2.5-2s2.1.5 2.5 2c.5 2 .5 5 2 5S18.5 17.5 19 14.5c.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z\"/\u003e\u003c/svg\u003e", "\u003csvg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"4\"/\u003e\u003cpath d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/\u003e\u003c/svg\u003e", "\u003csvg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z\"/\u003e\u003cpath d=\"M5 21h14\"/\u003e\u003c/svg\u003e", "\u003csvg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z\"/\u003e\u003cpath d=\"M5 21h14\"/\u003e\u003c/svg\u003e", "\u003csvg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 14s1.5 2 4 2 4-2 4-2\"/\u003e\u003cpath d=\"M9 9h.01M15 9h.01\"/\u003e\u003c/svg\u003e"];
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
+var $ = function (id) { return document.getElementById(id); };
+
+function toast(msg) {
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+
+// ---------- tabs ----------
+document.querySelectorAll('.tabs button').forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === 'view-' + b.dataset.view); });
+    if (b.dataset.view === 'desk') renderDesk();
+    if (b.dataset.view === 'billing') renderBilling();
+  };
+});
+// app.html#desk or #billing opens that tab (after every script has loaded)
+window.addEventListener('load', function () {
+  var tab = document.querySelector('.tabs [data-view="' + location.hash.slice(1) + '"]');
+  if (tab) tab.click();
+});
+
+// ---------- availability (deterministic fake data) ----------
+var TIMES = ['8:00am', '8:30am', '9:00am', '9:30am', '10:00am', '10:30am', '11:00am', '11:30am', '1:00pm', '1:30pm', '2:00pm', '2:30pm', '3:00pm', '3:30pm', '4:00pm', '4:30pm'];
+function openDays() {
+  var out = [], d = new Date();
+  while (out.length < 10) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0 || d.getDay() === 6) continue;
+    out.push(new Date(d));
+  }
+  return out;
+}
+function taken(day, i) {   // pseudo-random but stable per day/slot
+  var n = (day.getDate() * 31 + day.getMonth() * 17 + i * 7) % 10;
+  return n < 4 || (day.getDay() === 5 && i > 9);   // Fridays close early
+}
+
+// ---------- booking flow ----------
+var state = { step: 0, service: null, provider: null, day: null, time: null };
+var pre = new URLSearchParams(location.search).get('service');
+if (pre !== null && CLINIC.services[+pre]) { state.service = +pre; state.step = 1; }
+
+function summary() {
+  $('s-service').textContent = state.service === null ? 'Not chosen yet' : CLINIC.services[state.service].name + ' (' + CLINIC.services[state.service].minutes + ' min)';
+  $('s-provider').textContent = state.provider === null ? 'Not chosen yet' : (state.provider === -1 ? 'First available' : CLINIC.team[state.provider].name);
+  $('s-when').textContent = state.day && state.time ? fmtDay(state.day) + ' at ' + state.time : 'Not chosen yet';
+  document.querySelectorAll('.steps span').forEach(function (s, i) { s.classList.toggle('done', i <= Math.min(state.step, 3)); });
+}
+function fmtDay(d) { return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
+function go(n) { state.step = n; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+function render() {
+  var el = $('step'), h = '';
+  if (state.step === 0) {
+    h = '<h2>What do you need?</h2><p class="sub">Choose a treatment. Not sure? Pick a check-up and we\'ll take it from there.</p><div class="choices">' +
+      CLINIC.services.map(function (s, i) {
+        return '<button class="choice' + (state.service === i ? ' sel' : '') + '" data-i="' + i + '"><span class="ic">' + SERVICE_ICONS[i] + '</span><span><strong>' + esc(s.name) + '</strong><small>' + s.minutes + ' min &middot; ' + esc(s.desc) + '</small></span></button>';
+      }).join('') + '</div>';
+    el.innerHTML = h;
+    el.querySelectorAll('.choice').forEach(function (b) { b.onclick = function () { state.service = +b.dataset.i; go(1); }; });
+  } else if (state.step === 1) {
+    var opts = [{ i: -1, name: 'First available', role: 'Fastest way to get seen' }].concat(CLINIC.team.map(function (m, i) { return { i: i, name: m.name, role: m.role }; }));
+    h = '<h2>Who would you like to see?</h2><p class="sub">All our team are taking new patients.</p><div class="choices">' +
+      opts.map(function (o) {
+        var ini = o.i === -1 ? '&#9733;' : esc(o.name.replace('Dr. ', '').split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2));
+        var photo = o.i >= 0 && CLINIC.team[o.i].photo_url;
+        var face = photo ? '<img src="' + esc(photo) + '" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:50%">' : ini;
+        return '<button class="choice' + (state.provider === o.i ? ' sel' : '') + '" data-i="' + o.i + '"><span class="ic" style="border-radius:50%;font-weight:700;overflow:hidden">' + face + '</span><span><strong>' + esc(o.name) + '</strong><small>' + esc(o.role) + '</small></span></button>';
+      }).join('') + '</div><div class="row"><button class="link" data-back>&larr; Back</button></div>';
+    el.innerHTML = h;
+    el.querySelectorAll('.choice').forEach(function (b) { b.onclick = function () { state.provider = +b.dataset.i; go(2); }; });
+  } else if (state.step === 2) {
+    var days = openDays();
+    if (!state.day) state.day = days[0];
+    h = '<h2>Pick a time</h2><p class="sub">Only times that are actually free are shown.</p><div class="days">' +
+      days.map(function (d, i) {
+        var sel = d.toDateString() === state.day.toDateString();
+        return '<button class="day' + (sel ? ' sel' : '') + '" data-i="' + i + '"><small>' + d.toLocaleDateString('en-US', { weekday: 'short' }) + '</small><b>' + d.getDate() + '</b><small>' + d.toLocaleDateString('en-US', { month: 'short' }) + '</small></button>';
+      }).join('') + '</div><div class="times">' +
+      TIMES.map(function (t, i) {
+        return '<button class="time' + (state.time === t ? ' sel' : '') + '" data-t="' + t + '"' + (taken(state.day, i) ? ' disabled' : '') + '>' + t + '</button>';
+      }).join('') + '</div><div class="row"><button class="link" data-back>&larr; Back</button><button class="btn btn-primary" id="next"' + (state.time ? '' : ' disabled') + '>Continue</button></div>';
+    el.innerHTML = h;
+    el.querySelectorAll('.day').forEach(function (b) { b.onclick = function () { state.day = days[+b.dataset.i]; state.time = null; render(); }; });
+    el.querySelectorAll('.time').forEach(function (b) { b.onclick = function () { state.time = b.dataset.t; render(); }; });
+    $('next').onclick = function () { go(3); };
+  } else if (state.step === 3) {
+    h = '<h2>Your details</h2><p class="sub">We\'ll text you a confirmation and a reminder before your visit.</p>' +
+      '<div class="note">This is a demo: the details below are made up and nothing is sent anywhere.</div>' +
+      '<div class="field"><label for="f-name">Full name</label><input id="f-name" value="Jordan Ellis" autocomplete="off"></div>' +
+      '<div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" value="(555) 010-0199" autocomplete="off"></div>' +
+      '<div class="field"><label for="f-ins">How will you pay?</label><select id="f-ins">' +
+      (CLINIC.insurance.length ? '<optgroup label="Pay with insurance">' + CLINIC.insurance.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</optgroup>' : '') +
+      '<option>Paying myself</option></select><div class="ins-check" id="ins-check" aria-live="polite"></div></div>' +
+      '<div class="field"><label for="f-new">Have you visited us before?</label><select id="f-new"><option>No, I\'m a new patient</option><option>Yes</option></select></div>' +
+      '<div class="row"><button class="link" data-back>&larr; Back</button><button class="btn btn-primary" id="confirm">Confirm booking</button></div>';
+    el.innerHTML = h;
+    $('f-ins').onchange = checkCoverage;
+    checkCoverage();
+    $('confirm').onclick = function () {
+      var name = $('f-name').value.trim() || 'New patient';
+      state.insurer = $('f-ins').value;
+      book(name);
+      go(4);
+    };
+  } else {
+    var first = ($('f-name') && $('f-name').value.trim().split(' ')[0]) || state.name.split(' ')[0];
+    var who = state.provider === -1 ? CLINIC.team[0].name : CLINIC.team[state.provider].name;
+    h = '<div class="done-box"><div class="big">' + ICONS.check.replace(/width="14" height="14"/, 'width="34" height="34"') + '</div>' +
+      '<h2>You\'re booked!</h2><p class="sub">' + esc(CLINIC.services[state.service].name) + ' with ' + esc(who) + '<br>' + fmtDay(state.day) + ' at ' + state.time + '</p>' +
+      '<div class="sms"><small>Text message sent to the patient</small><p>Hi ' + esc(first) + ', you\'re booked at ' + esc(CLINIC.short_name) + ' on ' + fmtDay(state.day) + ' at ' + state.time + '. We\'ll remind you 2 days before. Reply R to reschedule.</p></div>' +
+      estimateBox() +
+      '<div class="row" style="justify-content:center"><button class="btn btn-ghost" id="see-desk">See it on the front desk</button><button class="link" id="again">Book another</button></div></div>';
+    el.innerHTML = h;
+    $('see-desk').onclick = function () { document.querySelector('[data-view=desk]').click(); };
+    $('again').onclick = function () { state = { step: 0, service: null, provider: null, day: null, time: null }; render(); };
+  }
+  var back = el.querySelector('[data-back]');
+  if (back) back.onclick = function () { go(state.step - 1); };
+  summary();
+}
+
+// ---------- front desk ----------
+var FIRST = ['Maria', 'James', 'Priya', 'Daniel', 'Aisha', 'Tom', 'Grace', 'Leo', 'Nina', 'Omar', 'Ella', 'Victor'];
+var LAST = ['Garcia', 'Miller', 'Shah', 'Nguyen', 'Bello', 'Hart', 'Kim', 'Rossi', 'Webb', 'Haddad', 'Moore', 'Lund'];
+var STATUSES = ['checked', 'confirmed', 'confirmed', 'reminded', 'confirmed', 'open', 'confirmed', 'reminded', 'confirmed', 'open'];
+var LABEL = { checked: 'Checked in', confirmed: 'Confirmed', reminded: 'Reminder sent', open: 'Open slot', online: 'Booked online' };
+var schedule = [0, 2, 3, 5, 6, 8, 9, 11, 12, 14].map(function (slot, i) {
+  var st = STATUSES[i];
+  return {
+    time: TIMES[slot],
+    name: st === 'open' ? '' : FIRST[i] + ' ' + LAST[i].charAt(0) + '.',
+    service: CLINIC.services[i % CLINIC.services.length],
+    provider: CLINIC.team[i % CLINIC.team.length],
+    status: st
+  };
+});
+var waitlist = [
+  { name: 'Hannah W.', want: CLINIC.services[0].name, pref: 'Any morning' },
+  { name: 'Marcus T.', want: CLINIC.services[1 % CLINIC.services.length].name, pref: 'After 2pm' },
+  { name: 'Sofia R.', want: CLINIC.services[0].name, pref: 'Any time today' }
+];
+var log = [
+  { i: 'bell', t: '7:00am  Reminders sent to 6 patients for tomorrow' },
+  { i: 'check', t: '7:42am  Maria G. confirmed by text (replied C)' },
+  { i: 'cal', t: '8:05am  New online booking overnight: 2 patients' }
+];
+
+// The coverage check a real system runs with the insurer while the patient books
+function checkCoverage() {
+  var box = $('ins-check'), insurer = $('f-ins').value;
+  if (typeof billingEstimate !== 'function' || CLINIC.insurance.indexOf(insurer) < 0) { box.innerHTML = ''; return; }
+  box.innerHTML = '<span class="wait">Checking coverage with ' + esc(insurer) + '&hellip;</span>';
+  clearTimeout(checkCoverage.h);
+  checkCoverage.h = setTimeout(function () {
+    var e = billingEstimate(state.service, insurer), pct = e.total ? Math.round(e.insurance / e.total * 100) : 0;
+    box.innerHTML = pct
+      ? ICONS.check + '<span><b>Coverage verified: active plan.</b> ' + esc(insurer) + ' covers about ' + pct + '% of ' + esc(CLINIC.services[state.service].name.toLowerCase()) + '. We bill them directly; you only pay your share.</span>'
+      : ICONS.check + '<span><b>Active plan</b>, but ' + esc(insurer) + ' doesn\'t usually cover ' + esc(CLINIC.services[state.service].name.toLowerCase()) + '. You\'ll see the full price before your visit.</span>';
+  }, 700);
+}
+
+function estimateBox() {
+  if (typeof billingEstimate !== 'function') return '';
+  var e = billingEstimate(state.service, state.insurer), m = function (n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+  var insured = e.insurance > 0;
+  return '<div class="estimate-box">' + (insured ? '<p class="verified">' + ICONS.check + ' Paying with insurance: ' + esc(state.insurer) + ' verified</p>' : '') +
+    '<div><span>' + esc(CLINIC.services[state.service].name) + '</span><span>' + m(e.total) + '</span></div>' +
+    (insured ? '<div><span>' + esc(state.insurer) + ' pays (estimated)</span><span>&minus;' + m(e.insurance) + '</span></div>' : '') +
+    '<div><span>You pay</span><span>' + m(e.customer) + '</span></div>' +
+    '<small>' + (insured ? 'We file the claim with ' + esc(state.insurer) + ' the day of your visit and follow it up. No forms for you. ' : '') + 'Your share comes by text after the visit; pay by link or card on file.</small></div>';
+}
+
+function book(name) {
+  var who = state.provider === -1 ? CLINIC.team[0] : CLINIC.team[state.provider];
+  state.name = name;
+  if (typeof billingAddBooking === 'function') billingAddBooking({ name: name, service: state.service, insurer: state.insurer, when: state.day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) });
+  schedule.unshift({ time: state.time, sub: state.day.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), name: name, service: CLINIC.services[state.service], provider: who, status: 'online', fresh: true });
+  log.unshift({ i: 'cal', t: 'Just now  ' + name + ' booked online: ' + CLINIC.services[state.service].name });
+}
+
+function renderDesk() {
+  $('today-label').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+  $('schedule').innerHTML = schedule.map(function (a, i) {
+    var who = a.status === 'open'
+      ? '<b style="color:var(--error)">Open: ' + esc(a.service.name) + '</b><span>Cancelled this morning, ' + esc(a.provider.name) + '</span>'
+      : '<b>' + esc(a.name) + '</b><span>' + esc(a.service.name) + ' &middot; ' + esc(a.provider.name) + '</span>';
+    return '<div class="appt' + (a.fresh ? ' new' : '') + '"><div class="t">' + a.time + (a.sub ? '<small>' + a.sub + '</small>' : '') + '</div><div class="who">' + who + '</div>' +
+      '<button class="chip ' + a.status + '" data-i="' + i + '" title="' + (a.status === 'confirmed' ? 'Click to check in' : '') + '">' + LABEL[a.status] + '</button></div>';
+  }).join('');
+  schedule.forEach(function (a) { a.fresh = false; });
+  $('schedule').querySelectorAll('.chip').forEach(function (c) {
+    c.onclick = function () {
+      var a = schedule[+c.dataset.i];
+      if (a.status === 'confirmed' || a.status === 'reminded' || a.status === 'online') {
+        a.status = 'checked'; log.unshift({ i: 'check', t: 'Just now  ' + a.name + ' checked in' }); toast(a.name + ' checked in'); renderDesk();
+      }
+    };
+  });
+  $('waitlist').innerHTML = waitlist.length ? waitlist.map(function (w, i) {
+    return '<div class="wl"><div><b>' + esc(w.name) + '</b><span>' + esc(w.want) + ' &middot; ' + esc(w.pref) + '</span></div><button class="btn btn-primary btn-sm" data-i="' + i + '">Offer slot</button></div>';
+  }).join('') : '<p style="color:var(--muted);font-size:14px;margin:0">Waitlist is empty.</p>';
+  $('waitlist').querySelectorAll('button').forEach(function (b) {
+    b.onclick = function () {
+      var slot = schedule.find(function (a) { return a.status === 'open'; });
+      var w = waitlist[+b.dataset.i];
+      if (!slot) { toast('No open slots to offer right now'); return; }
+      waitlist.splice(+b.dataset.i, 1);
+      slot.name = w.name; slot.status = 'reminded'; slot.fresh = true;
+      log.unshift({ i: 'bell', t: 'Just now  ' + slot.time + ' slot offered to ' + w.name + ' by text' });
+      toast(slot.time + ' slot offered to ' + w.name);
+      renderDesk();
+    };
+  });
+  $('log').innerHTML = log.slice(0, 7).map(function (l) { return '<div>' + ICONS[l.i] + '<span>' + esc(l.t) + '</span></div>'; }).join('');
+  var filled = schedule.filter(function (a) { return a.status !== 'open'; });
+  $('st-total').textContent = filled.length;
+  $('st-online').textContent = schedule.filter(function (a) { return a.status === 'online'; }).length + 2;
+  $('st-conf').textContent = schedule.filter(function (a) { return a.status === 'confirmed' || a.status === 'checked'; }).length;
+  $('st-open').textContent = schedule.length - filled.length;
+}
+
+render();
+</script>
+<script>
+(function () {
+  var B = {"coverage": {"basic": 80, "cosmetic": 0, "major": 50, "preventive": 100}, "currency": "USD", "customer": "patient", "customers": "patients", "default_prices": {"basic": 200, "cosmetic": 400, "major": 1100, "preventive": 150}, "insurance": true, "plan_months": 6, "plan_over": 500};
+  var SERVICES = [{"category": "preventive", "desc": "Exam, cleaning and X-rays in one visit.", "icon": "sparkle", "minutes": 60, "name": "Check-up \u0026 Cleaning", "price": 180}, {"category": "basic", "desc": "Tooth-coloured fillings, usually done the same day.", "icon": "tooth", "minutes": 45, "name": "Fillings", "price": 220}, {"category": "cosmetic", "desc": "In-office whitening in about an hour.", "icon": "sun", "minutes": 75, "name": "Teeth Whitening", "price": 450}, {"category": "major", "desc": "Restore broken or missing teeth so they look natural.", "icon": "crown", "minutes": 90, "name": "Crowns \u0026 Bridges", "price": 1200}, {"category": "major", "desc": "A permanent replacement for a missing tooth.", "icon": "crown", "minutes": 90, "name": "Dental Implants", "price": 3500}, {"category": "cosmetic", "desc": "Straighten teeth with clear, removable aligners.", "icon": "smile", "minutes": 45, "name": "Invisalign \u0026 Clear Aligners", "price": 4500}];
+  var INSURERS = [];
+  var money = function (n) { return new Intl.NumberFormat('en-US', { style: 'currency', currency: B.currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
+  var note = function (msg) { if (typeof window.toast === 'function') window.toast(msg); };
+  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  var dayLabel = function (daysAgo) { var d = new Date(); d.setDate(d.getDate() - daysAgo); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+  var shortName = "Today\u0027s Family Dentistry";
+
+  function price(i) { var s = SERVICES[i]; return s.price || B.default_prices[s.category] || 0; }
+  function split(i, insurer) {
+    var total = price(i), cov = insurer && B.insurance ? (B.coverage[SERVICES[i].category] || 0) : 0;
+    var ins = Math.round(total * cov) / 100;
+    return { total: total, insurance: ins, customer: Math.round((total - ins) * 100) / 100 };
+  }
+  window.billingEstimate = split;
+
+  // ---- made-up starting invoices ----
+  var NAMES = ['Maria G.', 'James M.', 'Priya S.', 'Daniel N.', 'Aisha B.', 'Tom H.', 'Grace K.', 'Leo R.', 'Nina W.'];
+  // svc: -1 = the priciest service (shows the payment plan), otherwise an index
+  var SEED = [
+    { s: 'paid', svc: 0, ins: 0, auto: true, ago: 9 }, { s: 'claim', svc: 1, ins: 1, auto: false, ago: 3 }, { s: 'due', svc: 2, ins: 2, auto: true, ago: 1 },
+    { s: 'overdue', svc: 1, ins: -1, auto: false, ago: 16 }, { s: 'claim', svc: -1, ins: 3, auto: true, ago: 2 }, { s: 'texted', svc: 5, ins: 0, auto: false, ago: 5 },
+    { s: 'paid', svc: 0, ins: -1, auto: false, ago: 12 }, { s: 'due', svc: 1, ins: 4, auto: false, ago: 1 }, { s: 'paid', svc: 4, ins: 2, auto: true, ago: 7 }
+  ];
+  var big = SERVICES.reduce(function (best, s, i) { return price(i) > price(best) ? i : best; }, 0);
+  var invoices = SEED.map(function (x, i) {
+    var svc = x.svc < 0 ? big : x.svc % SERVICES.length;
+    var insurer = x.ins >= 0 && INSURERS.length ? INSURERS[x.ins % INSURERS.length] : null;
+    var inv = { no: 1041 + i, name: NAMES[i], service: svc, insurer: insurer, autopay: x.auto, status: x.s, ago: x.ago, when: dayLabel(x.ago), plan: 0 };
+    var p = split(svc, insurer);
+    if (inv.status === 'claim' && !insurer) inv.status = 'due';
+    if (p.customer > B.plan_over && inv.status !== 'paid') { inv.status = 'plan'; inv.plan = 2; }
+    return inv;
+  });
+  var nextNo = 1041 + invoices.length;
+
+  // ---- insurance claims: each insured invoice is at one of these stages ----
+  var STAGES = [
+    { t: 'Coverage verified', s: 'Checked live when booking' },
+    { t: 'Claim checked', s: 'Errors fixed before sending' },
+    { t: 'Sent securely', s: 'Standard HIPAA claim file' },
+    { t: 'Accepted', s: 'Insurer confirms receipt' },
+    { t: 'Paid & posted', s: 'Payment matched to invoice' },
+    { t: 'In your account', s: 'Direct deposit, no checks' }
+  ];
+  var FIXES = ['Tooth number added from the chart', 'X-ray attached from the imaging system', 'Member ID corrected from the coverage check'];
+  var DONE = STAGES.length - 1, hot = -1, watching = false;
+  function insured(inv) { return !!(inv.insurer && B.insurance && split(inv.service, inv.insurer).insurance > 0); }
+  var fixes = 0;
+  invoices.forEach(function (inv, i) {
+    if (!insured(inv)) return;
+    inv.stage = inv.status === 'estimate' ? 0 : inv.status === 'claim' ? 2 + i % 2 : DONE;
+    if (fixes < FIXES.length && inv.status !== 'estimate') inv.fix = FIXES[fixes++];
+  });
+
+  var rules = [
+    { id: 'invoice', label: 'Create the invoice when the visit ends', on: true, fixed: true },
+    { id: 'claims', label: 'Send insurance claims the same day', on: true, show: B.insurance },
+    { id: 'links', label: 'Text a payment link for the ' + B.customer + "'s share", on: true },
+    { id: 'reminders', label: 'Friendly reminders at 3, 7 and 14 days', on: true },
+    { id: 'autopay', label: 'Charge the card on file (' + B.customers + ' who opted in)', on: true },
+    { id: 'plans', label: 'Offer a ' + B.plan_months + '-month payment plan over ' + money(B.plan_over), on: true }
+  ].filter(function (r) { return r.show !== false; });
+  var ruleOn = function (id) { return rules.some(function (r) { return r.id === id && r.on; }); };
+
+  var log = [
+    { t: '6:00am', m: '<b>3 invoices</b> created from yesterday\'s visits' },
+    { t: '6:01am', m: B.insurance ? '<b>2 insurance claims</b> sent electronically' : '<b>2 receipts</b> emailed' },
+    { t: '6:05am', m: '<b>' + money(price(0)) + '</b> charged to a card on file (autopay)' }
+  ];
+  var filter = 'all', lastLink = null;
+
+  var LABEL = { paid: 'Paid', claim: 'Claim sent', due: 'Due', texted: 'Pay link sent', overdue: 'Overdue', plan: 'Payment plan', estimate: 'Estimate' };
+  function open(inv) { return inv.status !== 'paid' && inv.status !== 'estimate'; }
+  function owed(inv) {
+    var p = split(inv.service, inv.insurer);
+    if (inv.status === 'paid' || inv.status === 'estimate') return 0;
+    if (inv.status === 'claim') return p.total;
+    if (inv.status === 'plan') return Math.round(p.customer * (B.plan_months - inv.plan) / B.plan_months * 100) / 100;
+    return p.customer;
+  }
+  function add(m) { log.unshift({ t: 'Just now', m: m }); }
+
+  function act(inv) {
+    var p = split(inv.service, inv.insurer), s = inv.status;
+    if (s === 'claim') {
+      add('<b>' + esc(inv.insurer) + '</b> paid ' + money(p.insurance) + ' on #' + inv.no + ', deposited in your account');
+      inv.status = p.customer > 0 ? 'due' : 'paid'; inv.stage = DONE;
+      note(esc(inv.insurer) + ' paid ' + money(p.insurance));
+    } else if (s === 'due' || s === 'overdue') {
+      inv.status = 'texted'; lastLink = inv;
+      add('Payment link for <b>' + money(p.customer) + '</b> texted to ' + esc(inv.name));
+      note('Payment link texted to ' + inv.name);
+    } else if (s === 'texted') {
+      inv.status = 'paid';
+      add('<b>' + money(p.customer) + '</b> ' + (inv.autopay ? 'charged to card on file' : 'paid') + ' by ' + esc(inv.name));
+      note(inv.name + ' paid ' + money(p.customer));
+    } else if (s === 'plan') {
+      inv.plan += 1;
+      add('Plan payment ' + inv.plan + ' of ' + B.plan_months + ' (' + money(p.customer / B.plan_months) + ') charged for ' + esc(inv.name));
+      if (inv.plan >= B.plan_months) inv.status = 'paid';
+      note('Installment ' + inv.plan + ' of ' + B.plan_months + ' charged');
+    } else if (s === 'estimate') {
+      inv.status = insured(inv) ? 'claim' : 'due'; inv.ago = 0; inv.when = dayLabel(0);
+      add('Visit finished: invoice #' + inv.no + ' created for ' + esc(inv.name));
+      if (insured(inv)) { inv.stage = 2; add('Claim #' + inv.no + ' checked and sent to <b>' + esc(inv.insurer) + '</b>'); }
+      note('Invoice #' + inv.no + ' created');
+    }
+    inv.fresh = true;
+    renderBilling();
+  }
+  var ACTION = { claim: 'Insurance paid', due: 'Text pay link', overdue: 'Send reminder', texted: 'Mark paid', plan: 'Charge installment', estimate: 'Finish visit' };
+
+  function runNight() {
+    var n = { claims: 0, links: 0, charged: 0, plans: 0, reminders: 0 };
+    invoices.forEach(function (inv) {
+      var p = split(inv.service, inv.insurer);
+      if (inv.status === 'claim' && ruleOn('claims') && inv.ago >= 2) {
+        inv.status = p.customer > 0 ? 'due' : 'paid'; n.claims++; inv.fresh = true; inv.stage = DONE;
+        add(esc(inv.insurer) + ' paid ' + money(p.insurance) + ' on #' + inv.no + ', deposited in your account');
+      }
+      if ((inv.status === 'due' || inv.status === 'texted' || inv.status === 'overdue') && inv.autopay && ruleOn('autopay')) {
+        inv.status = 'paid'; n.charged++; inv.fresh = true;
+        add('<b>' + money(p.customer) + '</b> charged to card on file for ' + esc(inv.name));
+      } else if (inv.status === 'due' && ruleOn('links')) {
+        inv.status = 'texted'; n.links++; inv.fresh = true; lastLink = inv;
+        add('Payment link for <b>' + money(p.customer) + '</b> texted to ' + esc(inv.name));
+      } else if (inv.status === 'overdue' && ruleOn('reminders')) {
+        inv.status = 'texted'; n.reminders++; inv.fresh = true; lastLink = inv;
+        add('Friendly reminder texted to ' + esc(inv.name) + ' (' + money(p.customer) + ')');
+      }
+      if (inv.status === 'plan' && ruleOn('plans') && ruleOn('autopay')) {
+        inv.plan += 1; n.plans++; inv.fresh = true;
+        if (inv.plan >= B.plan_months) inv.status = 'paid';
+      }
+    });
+    var parts = [];
+    if (n.claims) parts.push(n.claims + ' insurance payment' + (n.claims > 1 ? 's' : '') + ' posted');
+    if (n.charged) parts.push(n.charged + ' card' + (n.charged > 1 ? 's' : '') + ' charged');
+    if (n.links) parts.push(n.links + ' pay link' + (n.links > 1 ? 's' : '') + ' texted');
+    if (n.reminders) parts.push(n.reminders + ' reminder' + (n.reminders > 1 ? 's' : ''));
+    if (n.plans) parts.push(n.plans + ' plan installment' + (n.plans > 1 ? 's' : ''));
+    note(parts.length ? parts.join(', ') : 'Nothing left to do: everything is collected or waiting');
+    renderBilling();
+  }
+
+  window.billingAddBooking = function (b) {
+    invoices.unshift({ no: nextNo++, name: b.name, service: b.service, insurer: B.insurance && INSURERS.indexOf(b.insurer) >= 0 ? b.insurer : null,
+      autopay: false, status: 'estimate', ago: 0, when: b.when, plan: 0, fresh: true });
+    if (insured(invoices[0])) {
+      invoices[0].stage = 0;
+      add('Coverage verified with <b>' + esc(invoices[0].insurer) + '</b> for ' + esc(b.name) + ': active plan');
+    }
+    add('Estimate #' + (nextNo - 1) + ' prepared for ' + esc(b.name) + ' (' + esc(SERVICES[b.service].name) + ')');
+  };
+
+  // Walks one claim through the remaining stages, as the real system would over a few days
+  function watchClaim() {
+    if (watching) return;
+    // the earliest one, so a booking just made shows the whole journey
+    var inv = invoices.filter(function (x) { return insured(x) && x.stage < DONE; }).sort(function (a, b) { return a.stage - b.stage; })[0];
+    if (!inv) { note('Every insurance claim is already paid into your account'); return; }
+    var p = split(inv.service, inv.insurer), btn = document.getElementById('watch-claim');
+    if (inv.status === 'estimate') { inv.status = 'claim'; inv.ago = 0; inv.when = dayLabel(0); }
+    var MSG = [null,
+      function () { return 'Claim #' + inv.no + ' checked: ' + (inv.fix ? esc(inv.fix.toLowerCase()) + ' automatically' : 'no errors found'); },
+      function () { return 'Claim #' + inv.no + ' sent to <b>' + esc(inv.insurer) + '</b> as an encrypted, HIPAA-standard claim file'; },
+      function () { return '<b>' + esc(inv.insurer) + '</b> accepted claim #' + inv.no; },
+      function () { return '<b>' + esc(inv.insurer) + '</b> paid ' + money(p.insurance) + ', matched to invoice #' + inv.no + ' and posted'; },
+      function () { return '<b>' + money(p.insurance) + '</b> deposited in your practice account'; }];
+    watching = true; btn.disabled = true;
+    (function step() {
+      inv.stage += 1; hot = inv.stage; inv.fresh = true;
+      if (inv.stage === 1 && !inv.fix) inv.fix = FIXES[inv.no % FIXES.length];
+      if (inv.stage === DONE - 1) inv.status = p.customer > 0 ? 'due' : 'paid';
+      add(MSG[inv.stage]());
+      window.renderBilling();
+      if (inv.stage < DONE) { setTimeout(step, 1100); return; }
+      note(money(p.insurance) + ' from ' + inv.insurer + ' is in your account. No one touched the claim.');
+      setTimeout(function () { hot = -1; watching = false; btn.disabled = false; window.renderBilling(); }, 1600);
+    })();
+  }
+
+  function renderInsurance() {
+    var pipe = document.getElementById('pipe');
+    if (!pipe) return;
+    var claims = invoices.filter(insured);
+    pipe.innerHTML = STAGES.map(function (st, i) {
+      var n = claims.filter(function (inv) { return inv.stage === i; }).length;
+      return '<div class="' + (i === hot ? 'hot' : '') + '"><b>' + n + '</b><span>' + st.t + '</span><small>' + st.s + '</small></div>';
+    }).join('');
+    var order = claims.slice().sort(function (a, b) { return a.stage - b.stage; });
+    document.getElementById('claims').innerHTML = order.slice(0, 5).map(function (inv) {
+      var p = split(inv.service, inv.insurer);
+      var bar = STAGES.map(function (_, i) { return '<i class="' + (i <= inv.stage ? (inv.stage === DONE ? 'ok' : 'on') : '') + '"></i>'; }).join('');
+      return '<div class="clm' + (inv.fresh ? ' new' : '') + '"><div class="who"><b>' + esc(inv.name) + ' &middot; ' + esc(inv.insurer) + '</b><small>#' + inv.no + ' &middot; ' + esc(SERVICES[inv.service].name) + '</small>' +
+        (inv.fix && inv.stage >= 1 ? '<small class="fix">&#10003; Fixed before sending: ' + esc(inv.fix.toLowerCase()) + '</small>' : '') + '</div>' +
+        '<div class="amt">' + money(p.insurance) + '</div><div class="prog"><div class="bar">' + bar + '</div><div class="stg">' + STAGES[inv.stage].t + '</div></div></div>';
+    }).join('');
+    var deposited = claims.filter(function (inv) { return inv.stage === DONE; }).reduce(function (t, inv) { return t + split(inv.service, inv.insurer).insurance; }, 0);
+    document.getElementById('ins-sum').innerHTML = 'Insurance deposited this month: <b>' + money(Math.round(deposited)) + '</b> &middot; Average <b>9 days</b> from visit to deposit &middot; <b>' +
+      claims.filter(function (inv) { return inv.fix && inv.stage >= 1; }).length + ' errors</b> fixed before sending &middot; Staff time on claims: <b>0 min</b>';
+  }
+
+  window.renderBilling = function () {
+    renderInsurance();
+    var shown = invoices.filter(function (inv) {
+      if (filter === 'open') return open(inv) && inv.status !== 'claim';
+      if (filter === 'claim') return inv.status === 'claim';
+      if (filter === 'paid') return inv.status === 'paid';
+      return true;
+    });
+    document.getElementById('invoices').innerHTML = shown.length ? shown.map(function (inv) {
+      var p = split(inv.service, inv.insurer), i = invoices.indexOf(inv);
+      var who = inv.insurer ? esc(inv.insurer) + (p.insurance ? ' ' + money(p.insurance) : ': not covered') + ' &middot; ' + cap(B.customer) + ' ' + money(p.customer)
+                            : 'Self-pay' + (inv.autopay ? ' &middot; autopay' : '');
+      var chip = inv.status === 'plan' ? 'Plan ' + inv.plan + '/' + B.plan_months : LABEL[inv.status];
+      var btn = ACTION[inv.status] ? '<button class="btn btn-ghost btn-sm" data-i="' + i + '">' + ACTION[inv.status] + '</button>' : '';
+      return '<div class="inv' + (inv.fresh ? ' new' : '') + '"><div class="no">#' + inv.no + '<small>' + esc(inv.when) + '</small></div>' +
+        '<div class="who"><b>' + esc(inv.name) + '</b><small>' + esc(SERVICES[inv.service].name) + ' &middot; ' + who + '</small></div>' +
+        '<div class="amt">' + money(p.total) + (owed(inv) && owed(inv) !== p.total ? '<small>' + money(owed(inv)) + ' to collect</small>' : '') + '</div>' +
+        '<div class="st"><span class="chip ' + inv.status + '">' + chip + '</span></div><div class="act">' + btn + '</div></div>';
+    }).join('') : '<p style="color:var(--muted);font-size:14px">Nothing here.</p>';
+    invoices.forEach(function (inv) { inv.fresh = false; });
+    document.querySelectorAll('#invoices [data-i]').forEach(function (b) { b.onclick = function () { act(invoices[+b.dataset.i]); }; });
+
+    document.getElementById('rules').innerHTML = rules.map(function (r, i) {
+      return '<div class="rule"><span>' + esc(r.label) + '</span><button class="switch" role="switch" aria-label="' + esc(r.label) + '" aria-checked="' + r.on + '" data-r="' + i + '"' + (r.fixed ? ' disabled' : '') + '></button></div>';
+    }).join('');
+    document.querySelectorAll('#rules .switch').forEach(function (s) {
+      s.onclick = function () { var r = rules[+s.dataset.r]; r.on = !r.on; note(r.label + (r.on ? ': on' : ': off')); window.renderBilling(); };
+    });
+
+    var month = invoices.filter(function (inv) { return inv.status !== 'estimate'; });
+    var billed = month.reduce(function (t, inv) { return t + split(inv.service, inv.insurer).total; }, 0);
+    var out = month.reduce(function (t, inv) { return t + owed(inv); }, 0);
+    document.getElementById('bs-billed').textContent = money(Math.round(billed));
+    document.getElementById('bs-collected').textContent = money(Math.round(billed - out));
+    document.getElementById('bs-rate').textContent = (billed ? Math.round((billed - out) / billed * 100) : 0) + '% collected';
+    document.getElementById('bs-out').textContent = money(Math.round(out));
+    var openN = month.filter(open).length;
+    document.getElementById('bs-out-n').textContent = openN + ' invoice' + (openN === 1 ? '' : 's') + ' in progress';
+    document.getElementById('bs-auto').textContent = Math.round(invoices.filter(function (inv) { return inv.autopay; }).length / invoices.length * 100) + '%';
+
+    var target = lastLink && lastLink.status === 'texted' ? lastLink : invoices.find(function (inv) { return inv.status === 'texted'; }) || invoices.find(function (inv) { return inv.status === 'due'; });
+    var msg = document.getElementById('pay-msg'), pay = document.getElementById('pay-now');
+    if (target) {
+      var p = split(target.service, target.insurer);
+      msg.textContent = 'Hi ' + target.name.split(' ')[0] + ', your balance at ' + shortName + ' for ' + SERVICES[target.service].name.toLowerCase() + ' on ' + target.when + ' is ' + money(p.customer) +
+        (target.insurer ? ' (' + target.insurer + ' paid ' + money(p.insurance) + ')' : '') + '. Pay securely with the link below, or reply PLAN to split it.';
+      pay.textContent = 'Pay ' + money(p.customer);
+      pay.disabled = false;
+      pay.onclick = function () {
+        target.status = 'paid'; target.fresh = true; lastLink = null;
+        add('<b>' + money(p.customer) + '</b> paid online by ' + esc(target.name));
+        note(target.name + ' paid ' + money(p.customer) + ' from the text link');
+        window.renderBilling();
+      };
+    } else {
+      msg.textContent = 'No balances waiting. Every ' + B.customer + ' is paid up.';
+      pay.textContent = 'All paid'; pay.disabled = true;
+    }
+    document.getElementById('bill-log').innerHTML = log.slice(0, 7).map(function (l) { return '<div><span style="flex:none;width:58px">' + l.t + '</span><span>' + l.m + '</span></div>'; }).join('');
+  };
+
+  document.querySelectorAll('#bill-filter button').forEach(function (b) {
+    b.onclick = function () {
+      filter = b.dataset.f;
+      document.querySelectorAll('#bill-filter button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      window.renderBilling();
+    };
+  });
+  document.getElementById('run-billing').onclick = runNight;
+  var watch = document.getElementById('watch-claim');
+  if (watch) watch.onclick = watchClaim;
+})();
+</script>
+
+<style>
+.own-btn{position:fixed;left:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:8px;background:var(--dark);color:var(--on-dark);border:0;border-radius:999px;padding:12px 18px 12px 14px;font:700 14px/1 var(--font-body);cursor:pointer;box-shadow:0 12px 28px -10px color-mix(in srgb,var(--dark) 55%,transparent)}
+.own-btn .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.own-shade{position:fixed;inset:0;z-index:110;background:color-mix(in srgb,var(--dark) 60%,transparent);display:none}
+.own-panel{position:fixed;z-index:111;left:18px;bottom:18px;width:min(440px,calc(100vw - 36px));max-height:calc(100vh - 36px);overflow:auto;background:var(--card);color:var(--ink);border-radius:var(--r-lg);box-shadow:0 30px 60px -20px color-mix(in srgb,var(--dark) 50%,transparent);padding:26px;display:none}
+.own-open .own-shade,.own-open .own-panel{display:block}
+.own-open .own-btn{display:none}
+.own-panel .x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:0;background:var(--bg-alt);font-size:20px;line-height:1;cursor:pointer;color:var(--muted)}
+.own-panel small.k{display:block;padding-right:40px;color:var(--primary);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.own-panel h3{margin:6px 0 4px;font-size:21px;line-height:1.25}
+.own-panel .res{display:inline-flex;gap:6px;align-items:center;background:#fff4e0;color:#a0610c;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;margin:8px 0 16px}
+.tier{border:1.5px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:10px}
+.tier.feat{border-color:var(--primary);background:var(--primary-soft)}
+.tier-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.tier-top b{font-size:16px}
+.tier-top em{font-style:normal;background:var(--primary);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:2px}
+.tier-top strong{font-size:22px;white-space:nowrap}
+.tier-top strong small{font-size:13px;font-weight:400;color:var(--muted)}
+.tier-top s{font-size:14px;font-weight:400;color:var(--muted);margin-right:6px}
+.tier .deal{display:inline-block;font-size:12px;font-weight:700;color:var(--success);background:color-mix(in srgb,var(--success) 11%,var(--card));border-radius:var(--r-sm);padding:3px 8px;margin:0 0 8px}
+.tier .lead{font-size:13px;color:var(--muted);margin:0 0 6px}
+.own-panel .tier ul{margin:0;gap:6px;font-size:13.5px}
+.own-note{font-size:13px;color:var(--success);font-weight:700;margin:4px 0 14px}
+.own-panel ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;font-size:14px}
+.own-panel li{display:flex;gap:8px}
+.own-panel li svg{flex:none;margin-top:3px;color:var(--primary)}
+.own-panel ul.promise li svg{color:var(--success)}
+.own-panel h4{margin:16px 0 8px;font-size:14px}
+.own-acts{display:grid;gap:10px;margin-top:18px}
+.own-acts .btn{justify-content:center}
+.own-reply{font-size:14px;color:var(--muted);background:var(--bg-alt);border-radius:var(--r-md);padding:12px 14px;margin:18px 0 0}
+@media (max-width:600px){
+  .own-btn{left:auto;right:14px;bottom:78px;padding:10px 14px 10px 12px;font-size:13px}
+  .own-panel{left:10px;bottom:10px;width:calc(100vw - 20px);max-height:calc(100vh - 20px);padding:22px}
+}
+</style>
+<button class="own-btn" id="own-btn" aria-haspopup="dialog" aria-controls="own-panel"><span class="dot"></span>Like this? Let's talk</button>
+<div class="own-shade" id="own-shade"></div>
+<div class="own-panel" id="own-panel" role="dialog" aria-modal="true" aria-labelledby="own-title">
+  <button class="x" id="own-x" aria-label="Close">&times;</button>
+  <small class="k">For the owner of Today&#39;s Family Dentistry</small>
+  <h3 id="own-title">Make this your real website and app</h3>
+<div class="res"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Reserved for Today&#39;s Family Dentistry until January 7, 2027</div>  <h4>Pick a plan</h4>
+  <div class="tier">
+    <div class="tier-top"><b>Essentials</b><strong>$149<small>/month</small></strong></div>
+    <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>New website, written and designed for your business</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Online booking around the clock</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Text reminders and a cancellation waitlist</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Hosting, security updates and support</span></li></ul>
+  </div>
+  <div class="tier feat">
+    <div class="tier-top"><b>Practice<em>Most popular</em></b><strong>$249<small>/month</small></strong></div>
+<p class="lead">Everything in Essentials, plus:</p>    <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Front desk dashboard</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Automated billing, payment links and payment plans</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Insurance claims that run themselves</span></li></ul>
+  </div>
+  <div class="tier">
+    <div class="tier-top"><b>Growth</b><strong><s aria-label="was $749">$749</s>$499<small>/month</small></strong></div>
+<p class="deal">Introductory price when you share a testimonial</p><p class="lead">Everything in Practice, plus:</p>    <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Custom SEO, managed every month</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>2 custom video reels a week, plus a daily post for Facebook and Instagram</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>AI receptionist for chat and missed calls, 24/7</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Smart recalls and review requests</span></li></ul>
+  </div>
+<p class="own-note">Free setup on a 12-month plan, or $1,500 setup and month-to-month.</p>  <h4>Our promise</h4>
+  <ul class="promise"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>We move your existing content and photos over</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>You own your domain and your data</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>After your plan, month-to-month: cancel any time</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>We sign a HIPAA business associate agreement (BAA) and handle patient data to HIPAA standards</span></li></ul>
+  <p class="own-reply">Just reply to the email we sent you, and we'll set up a 15-minute call at a time that suits you.</p>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var open = function () { root.classList.add('own-open'); document.getElementById('own-x').focus(); };
+  var close = function () { root.classList.remove('own-open'); document.getElementById('own-btn').focus(); };
+  document.getElementById('own-btn').onclick = open;
+  document.getElementById('own-x').onclick = close;
+  document.getElementById('own-shade').onclick = close;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('own-open')) close(); });
+  document.querySelectorAll('a[href="#offer"]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); open(); }; });
+  if (location.hash === '#offer') open();
+})();
+</script>
+
+</body>
+</html>
